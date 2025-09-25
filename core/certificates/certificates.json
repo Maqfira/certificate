@@ -1,0 +1,29 @@
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+
+def get_certificate_from_sheets(cert_id):
+    # Define API scope
+    scope = ["https://spreadsheets.google.com/feeds",
+             "https://www.googleapis.com/auth/drive"]
+
+    creds = ServiceAccountCredentials.from_json_keyfile_name(
+        "certificates/credentials.json", scope
+    )
+    client = gspread.authorize(creds)
+
+    # Open Google Sheet by name
+    sheet = client.open("CertificatesDB").sheet1  
+
+    # Fetch all records
+    records = sheet.get_all_records()
+
+    for row in records:
+        if str(row["CertificateID"]) == str(cert_id):
+            return {
+                "CertificateID": row["ID"],
+                "Name": row["Full Name"],
+                "Program": row["Program"],
+                "Duration": row["Duration"],
+                "CompletionDate": row["Completion Date"]
+            }
+    return None

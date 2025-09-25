@@ -1,0 +1,16 @@
+{% if certificate %}
+  <h2>✅ Certificate Found</h2>
+  <p><b>Name:</b> {{ certificate.Name }}</p>
+  <p><b>Email:</b> {{ certificate.Email }}</p>
+  <p><b>Program:</b> {{ certificate.Program }}</p>
+  <p><b>Course:</b> {{ certificate.Course }}</p>
+  <p><b>Duration:</b> {{ certificate.Duration }}</p>
+  <p><b>Completion Date:</b> {{ certificate.CompletionDate }}</p>
+  <p><b>ID:</b> {{ certificate.CertificateID }}</p>
+
+  <form method="get" action="{% url 'preview_certificate' certificate.CertificateID %}">
+      <button type="submit">Confirm</button>
+  </form>
+{% else %}
+  <h3>❌ Certificate not found</h3>
+{% endif %}

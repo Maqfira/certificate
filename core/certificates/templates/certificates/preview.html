@@ -1,0 +1,15 @@
+<h2>🎓 Certificate Preview</h2>
+
+<p><b>Name:</b> {{ certificate.Name }}</p>
+<p><b>Email:</b> {{ certificate.Email }}</p>
+<p><b>Program:</b> {{ certificate.Program }}</p>
+<p><b>Course:</b> {{ certificate.Course }}</p>
+<p><b>Duration:</b> {{ certificate.Duration }}</p>
+<p><b>Completion Date:</b> {{ certificate.CompletionDate }}</p>
+
+<img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" width="150">
+
+<br><br>
+<a href="{% url 'download_certificate' certificate.CertificateID %}">
+    <button>Download Certificate</button>
+</a>
